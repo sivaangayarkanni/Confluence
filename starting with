@@ -1,0 +1,247 @@
+system design is all about architecture knowledge of components making us unique ,effective and most importantly scalable systems .
+
+what companies expect?
+
+not right answer
+
+thought process -yes
+
+approaches-yes
+
+software design principles
+
+these are guidelines and best practices that help create software systems:
+
+-maintainable
+
+-scalability
+
+-reusability
+
+-flexibility
+
+-readability
+
+different software design principles that are widely adopted:
+
+SOLID principles:
+
+The SOLID principles are a set of five design principles in object-oriented programming help developers create more maintainable ,scalable and flexible software
+
+1.Single Responsibility Principle (SRP):A class should have only one reason to change ,meaning it should have only one job or responsibility
+
+so if they ask in interview about software design principles : 
+
+you will automatically get to know about single responsibilty principle ,means every class should have single responsibility or single job or single purpose
+
+2.Open/Closed Principle:Software entities should be open for extension but closed for modification ,allowing new functionality to be added without altering existing code 
+
+which means you can only extend the usage of code and its performance not the meaning the class is creates for or holds
+
+One of the biggest challenges is scalability
+
+concept of horizontal partitioning solves a lot probs
+
+single server design (legacy)
+
+server<->ip or cloud<->device-no traffic,no maintenance needed
+
+ip=internet
+
+single server design: ->personal design->no traffic 
+
+https->foundational protocol for data communication on the web
+
+server or database
+
+HTTP(Hypertext transfer protocol) is a core internet protocol that defines how data is exchanges between clients and servers on the web
+
+enables communication between web browsers and web servers
+
+forms the foundation of data transfer on the world wide web
+
+forms the foundation of data transfer on the WWW
+
+defines rules for requesting and delivering data between systems
+
+HTTP defines a standardized communication mechanism that enable clients and severs to exchange resources efficiently over the web
+
+stateless:Each request is independent and the server doesnt retain previous interactions' information
+
+text-based:Messages are in plain text ,making them readable and debuggable
+
+client-server model:follows a client -server architecture for requesting and serving resources and also supports requests methods
+
+GET: Retrieves data without modifying the resource.
+
+POST: Submits data for processing or resource creation.
+
+PUT: Creates or replaces a resource completely.
+
+PATCH: Partially updates a resource.
+
+DELETE: Removes a resource from the server.
+
+HEAD: Retrieves response headers only.
+
+OPTIONS: Returns supported methods and communication options.
+
+TRACE: Echoes the request for debugging (rarely used due to security risks).
+
+CONNECT: Establishes a tunnel, typically for HTTPS via proxies
+
+HTTP Connection
+
+Client->request->server
+
+server->response->client
+
+TtP defines a standardised communication mexhanism that enables clients and severs to exchange resources efficiently over the web 
+
+requested resource->resource type->server response
+
+what is instance?
+
+ An instance shows the data or information that is stored in the database at a specific point in time
+
+An Apache instance is a running deployment of the Apache HTTP Server, configured to serve web content on a specific system or virtual machine.
+single point of failure is : A single point of failure (SPOF) is any component in a system whose failure would stop the entire system from functioning.
+
+a single point of failure is any component in a system whose failure would .stop the entire system from functioning 
+
+how can we make this little better:
+
+1.split the database part -what will happen if we split the database part
+
+we could use buffer system:
+
+a buffer box acts as a temporary storage area in production or conveyer system that holds items together before they move to the next stage,it decouples the processes,so if one stage is faster or slower ,the whole system remains unaffected.
+
+vertical scaling-make it bigger
+
+httpd-hypertext transfer protocol daemon ,it is a software program that runs as a process and acts as a server in client server interacting model
+
+vertical scaling has its own limits on size
+
+the fewer components,the less likely to break.
+
+Horizontal scaling approach
+
+instead of single server-lot of sever with load balancer which balances the loads of task in severs
+
+image-20260620-073149.png
+more and more traffic ==more and more servers
+
+ 
+
+image-20260620-073252.png
+webservers only works well if its stateless ,means the subsequent requests shouldnt be stored in database 
+
+a stateless web server means is that any webserver can handle any request at at any time
+
+“choose the simplest architecture that meets your projected traffic requirements”
+
+but no simpler but interview==scalability
+
+where do severs come from ??
+
+somewhere the server physically exists--->>> company have their own datacenters orr cloud servers orr fully managed “serverless” services
+
+some important words:
+
+1.internet protocol
+
+2.scalability
+
+3.availability
+
+4.content delivery network
+
+
+
+data packet:
+
+1.head address
+
+2.data
+
+3.tail address
+
+one datapacks ->sends seperately ->>httpd->joins->how??
+
+matching head address->joins->matching tail address
+
+(has many methods),basics??? the past ….???
+
+data loss? ->link cannot be formed->we need safe transfer ->one algorithm is httpd->follows certain steps->uses cloud storage for modern ->dp stores==loss becomes low,study the algo >>>
+
+fifo,sequential,random
+
+fifo-transmit end,travel random
+
+sequential-fifo tansmit,travel sequence
+
+random-random ,algo effective ->>arrange these
+
+asking why this came--->to understand deeper,how they are doing>
+
+DOS?
+
+Evolution of HTTPD:
+
+image-20260626-093347.png
+
+
+what is RX Ring Buffer??!
+
+a circular network area where the cpu puts them before processing the next request
+
+request--->> newly arrived packets
+
+packets come very fast at the IP from ISP->we need to make sure it gets processed quickly CPU cant process them ->what do we need ?->we need temporary parking spot
+
+How it works (Super Simple):
+
+Imagine a circle of slots: [Slot0] [Slot1] [Slot2] [Slot3] ... [SlotN]
+
+Tail = Where the Network Card drops the new packet.
+
+Head = Where the CPU/Kernel picks up the next packet to process.
+
+As packets are processed, Head moves forward. When it reaches the end, it goes back to the beginning (circular).
+
+Real-life analogy: A restaurant waiter (NIC) keeps bringing food (packets) and puts them on a rotating tray. The chef (CPU) picks them up from another point. Head and Tail pointers keep track so nothing gets mixed up.
+
+RX is lil slow->>we need comething more efficient too->>SK buffer->>socket buffer->>the actual pack that holds the packets inside linux kernel
+
+it has four pointers:
+
+1.head
+
+2.data
+
+3.tail
+
+4.end
+
+RX Ring Buffer = Fast circular waiting queue for incoming packets (uses Head & Tail to manage).
+
+sk_buff = The individual packet container with smart pointers (head, data, tail, end) so Linux can handle it efficiently.
+
+image-20260626-123740.png
+
+
+
+
+FailOver servers:Cold Standby
+
+if one host goes down ,whats the scenario ?whats the solution??
+
+think of like a car breaking down in highway->>we change the spare tire and drive
+
+so ,what is failover? ->automatically switching from a failed primary system to a backup system with minimum interruption
+
+This concept in tech is core part of high availabilty design
+
+
+
